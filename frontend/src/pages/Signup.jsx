@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Eye, EyeOff, ArrowLeft, UserPlus } from 'lucide-react';
 import PremiumModal from '../components/common/PremiumModal';
-import { useData } from '../context/DataContext';
+
 const FontLoader = () => (
     <style>{`
     @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap');
@@ -237,7 +237,7 @@ export default function Signup() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const { signup } = useAuth();
-    const { refreshAllData } = useData();
+    
     const navigate = useNavigate();
 
     const handleChange = (e) => {
@@ -251,10 +251,7 @@ export default function Signup() {
         const result = await signup(formData);
         if (result.success) {
             const token = localStorage.getItem('access_token');
-            if (token) {
-                refreshAllData(token);
-            }
-            navigate('/dashboard');
+                      navigate('/dashboard');
         } else {
             const msg = result.message || '';
             if (msg.toLowerCase().includes('already')) {

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ArrowLeft, Eye, EyeOff, LogIn } from 'lucide-react';
-import { useData } from '../context/DataContext';
+
 
 const FontLoader = () => (
   <style>{`
@@ -221,7 +221,7 @@ export default function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
-  const { refreshAllData } = useData();
+  
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -232,10 +232,7 @@ export default function Login() {
     // ✅ Sends nationalId instead of fullName
     const result = await login(formData.nationalId, formData.password);
 
-    if (result.success) {
-      if (result.token) {
-        refreshAllData(result.token);
-      }
+       if (result.success) {
       if (result.role === 'admin') navigate('/admin');
       else if (result.role === 'doctor') navigate('/doctor');
       else navigate('/dashboard');
